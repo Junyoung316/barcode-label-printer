@@ -30,7 +30,9 @@ Windows와 macOS를 지원합니다.
   <a href="https://github.com/Junyoung316/barcode-label-printer/releases/latest/download/BarcodePrinter-macos-x86_64.zip"><img src="https://img.shields.io/badge/Mac_Intel-%EB%8B%A4%EC%9A%B4%EB%A1%9C%EB%93%9C-1F4FD1?style=for-the-badge&logo=apple" alt="Mac (Intel) 다운로드" height="36"></a>
 </p>
 
-<a href="https://github.com/Junyoung316/barcode-label-printer/releases"><img src="https://img.shields.io/github/v/release/Junyoung316/barcode-label-printer?style=flat-square&label=%EC%B5%9C%EC%8B%A0%20%EB%B2%84%EC%A0%84" alt="최신 버전"></a> · 지난 버전과 변경 내역은 [Releases](https://github.com/Junyoung316/barcode-label-printer/releases)에 있습니다.
+<a href="https://github.com/Junyoung316/barcode-label-printer/releases"><img src="https://img.shields.io/github/v/release/Junyoung316/barcode-label-printer?style=flat-square&label=%EC%B5%9C%EC%8B%A0%20%EB%B2%84%EC%A0%84" alt="최신 버전"></a>
+
+지난 버전과 변경 내역은 [Releases](https://github.com/Junyoung316/barcode-label-printer/releases)에서 볼 수 있습니다.
 
 1. 받은 zip 파일의 압축을 풉니다.
 2. 실행합니다.
