@@ -22,13 +22,22 @@ Windows와 macOS를 지원합니다.
 
 ## 설치
 
-[Releases](../../releases)에서 운영체제에 맞는 파일을 받아 압축을 푸세요.
+운영체제에 맞는 버튼을 누르면 최신 버전이 바로 내려받아집니다.
 
-| 파일 | 대상 |
-|---|---|
-| `BarcodePrinter-windows.zip` | Windows 10/11 (`BarcodePrinter.exe` 실행) |
-| `BarcodePrinter-macos-arm64.zip` | Apple Silicon Mac (M1 이후) |
-| `BarcodePrinter-macos-x86_64.zip` | Intel Mac |
+<p>
+  <a href="https://github.com/Junyoung316/barcode-label-printer/releases/latest/download/BarcodePrinter-windows.zip"><img src="https://img.shields.io/badge/Windows_10%2F11-%EB%8B%A4%EC%9A%B4%EB%A1%9C%EB%93%9C-1F4FD1?style=for-the-badge" alt="Windows 10/11 다운로드" height="36"></a>
+  <a href="https://github.com/Junyoung316/barcode-label-printer/releases/latest/download/BarcodePrinter-macos-arm64.zip"><img src="https://img.shields.io/badge/Mac_Apple_Silicon-%EB%8B%A4%EC%9A%B4%EB%A1%9C%EB%93%9C-1F4FD1?style=for-the-badge&logo=apple" alt="Mac (Apple Silicon) 다운로드" height="36"></a>
+  <a href="https://github.com/Junyoung316/barcode-label-printer/releases/latest/download/BarcodePrinter-macos-x86_64.zip"><img src="https://img.shields.io/badge/Mac_Intel-%EB%8B%A4%EC%9A%B4%EB%A1%9C%EB%93%9C-1F4FD1?style=for-the-badge&logo=apple" alt="Mac (Intel) 다운로드" height="36"></a>
+</p>
+
+<a href="https://github.com/Junyoung316/barcode-label-printer/releases"><img src="https://img.shields.io/github/v/release/Junyoung316/barcode-label-printer?style=flat-square&label=%EC%B5%9C%EC%8B%A0%20%EB%B2%84%EC%A0%84" alt="최신 버전"></a> · 지난 버전과 변경 내역은 [Releases](https://github.com/Junyoung316/barcode-label-printer/releases)에 있습니다.
+
+1. 받은 zip 파일의 압축을 풉니다.
+2. 실행합니다.
+   - **Windows:** `BarcodePrinter.exe`를 실행합니다.
+   - **Mac:** `BarcodePrinter.app`을 **응용 프로그램** 폴더로 옮긴 뒤 실행합니다.
+
+> 어떤 Mac인지 모르겠다면 **🍎 메뉴 › 이 Mac에 관하여**를 여세요. **칩**이 "Apple M…"이면 Apple Silicon이고, **프로세서**가 "Intel"이면 Intel입니다.
 
 이 앱은 코드 서명이 되어 있지 않아서, 처음 실행할 때 운영체제가 경고를 띄웁니다. 한 번만 허용하면 다음부터는 바로 열립니다.
 
