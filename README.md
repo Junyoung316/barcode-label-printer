@@ -1,0 +1,140 @@
+# 바코드 라벨 프린터
+
+구글 시트·엑셀·CSV의 상품 목록으로 Code128 바코드 라벨을 만들어, TSPL 라벨 프린터(203/300dpi)로 바로 출력하는 데스크톱 프로그램입니다. 따로 만들어 둔 PDF 라벨도 같은 목록에 넣어 함께 출력할 수 있습니다.
+
+Windows와 macOS를 지원합니다.
+
+![라벨 출력 화면](docs/labels.png)
+
+## 주요 기능
+
+- **시트에서 바로 출력:** 구글 시트·엑셀·CSV에서 상품을 불러와 수량만 입력하면 라벨을 그려서 출력합니다. 기본 시트를 정해 두면 앱을 열 때 자동으로 불러옵니다.
+- **PDF 라벨도 같은 목록에:** 다른 곳에서 만든 PDF 라벨을 추가하면 페이지마다 한 행이 생깁니다.
+  - 페이지 그림 속 바코드를 직접 읽어 상품명과 번호를 표시합니다.
+  - 시트에 같은 바코드가 있으면 알려 줍니다.
+- **정렬 테스트:** 출력 전에 테두리·십자선 테스트 라벨을 먼저 뽑을지 물어봅니다. 프린터를 다시 연결했거나 라벨 크기를 바꿨을 때만 묻게 할 수 있습니다.
+- **파일로 저장:** PDF(출력용), SVG(일러스트레이터 편집용), PNG로 저장하고, 전체 라벨을 한 PDF로 합칠 수도 있습니다.
+- **선명한 바코드:** 라벨을 프린터 점(dot) 단위로 바로 그려서, 막대 폭이 항상 정수 개의 점으로 맞춰집니다. 출력할 때 크기 변환 때문에 막대가 뭉개지지 않습니다.
+
+| 첫 화면 | 출력 전 확인 |
+|---|---|
+| ![첫 화면](docs/home.png) | ![출력 확인](docs/print-confirm.png) |
+
+## 설치
+
+[Releases](../../releases)에서 운영체제에 맞는 파일을 받아 압축을 푸세요.
+
+| 파일 | 대상 |
+|---|---|
+| `BarcodePrinter-windows.zip` | Windows 10/11 (`BarcodePrinter.exe` 실행) |
+| `BarcodePrinter-macos-arm64.zip` | Apple Silicon Mac (M1 이후) |
+| `BarcodePrinter-macos-x86_64.zip` | Intel Mac |
+
+> **macOS 첫 실행:** 서명되지 않은 앱이라 "확인되지 않은 개발자" 경고가 뜹니다. 앱을 **우클릭 → 열기**로 한 번 실행하거나, 터미널에서 `xattr -dr com.apple.quarantine BarcodePrinter.app`을 실행하세요.
+>
+> **Windows 첫 실행:** SmartScreen 경고가 뜨면 **추가 정보 → 실행**을 누르세요.
+
+## 사용 방법
+
+1. **프린터 연결:** 설정 › 프린터에서 연결 방식을 고르고 **정렬 테스트 라벨 출력**으로 위치를 확인합니다. 아래 [프린터 연결](#프린터-연결)을 참고하세요.
+2. **기본 시트 정하기:** 설정 › 데이터에 구글 시트 URL을 넣고 **연결 확인**을 누릅니다.
+3. **라벨 출력:**
+   1. 상품마다 수량을 입력합니다. 숫자를 눌러 직접 입력하거나 −/+ 버튼을 씁니다.
+   2. 수량이 1 이상이면 자동으로 체크되고, 체크된 라벨만 출력됩니다.
+   3. **N장 출력**을 누릅니다.
+4. **PDF 라벨 추가:** **+ PDF 추가…**를 누르거나 PDF 파일을 창에 끌어다 놓습니다.
+5. **파일로 저장:** **파일로 저장…**에서 대상(체크한 것/전체), 형식, 폴더를 고릅니다.
+
+엑셀·CSV·PDF 파일은 어느 화면에서든 창에 끌어다 놓으면 라벨 출력 화면으로 들어갑니다.
+
+### 데이터 형식
+
+첫 행이 헤더이고, `상품명`과 `바코드` 열이 있으면 됩니다. 열 이름은 설정 › 데이터에서 바꿀 수 있습니다.
+
+| 상품명 | 바코드 |
+|---|---|
+| 샘플 텀블러 / 화이트 350ml | 8801234567893 |
+| 샘플 에코백 / 네이비 L | S0012345678901 |
+
+- 상품명에 `/`가 있으면 앞부분은 첫 줄, 뒷부분은 둘째 줄로 나눠 찍습니다.
+- 바코드가 비었거나 중복된 행은 건너뜁니다.
+- **구글 시트**는 공유 설정을 "링크가 있는 모든 사용자 - 뷰어"로 바꾼 뒤, 주소창의 URL을 그대로 붙여 넣으세요.
+
+## 프린터 연결
+
+| 방식 | macOS | Windows |
+|---|---|---|
+| **USB 직접** | 별도 설치 없이 동작 (기본값) | [Zadig](https://zadig.akeo.ie/)로 프린터에 WinUSB 드라이버를 설치해야 함 |
+| **시스템 프린터** | CUPS에 등록된 프린터로 RAW 전송 | 제조사 드라이버를 설치한 프린터로 RAW 전송 (기본값, 권장) |
+
+- **USB 직접:** 설정 › 프린터의 장치 목록에서 프린터를 고르면 됩니다. 오른쪽 위에 연결 상태가 표시됩니다.
+- **위치 보정:** 정렬 테스트 라벨의 테두리 네 변 간격이 다르면 **위치 보정**(가로/세로, mm)을 조정하세요.
+- **진하기:** 막대가 흐리면 **진하기**를 올리고, 번지면 내리세요. 라벨 출력 화면 미리보기의 **출력 모양**은 진하기를 적용해 실제로 찍힐 흑백 모습입니다. **원본**은 저장 파일과 같은 모습입니다.
+
+## 설정
+
+![설정 화면](docs/settings.png)
+
+- **라벨 모양:** 라벨 크기, 해상도, 글꼴, 여백, 바코드 폭을 바꾸면 오른쪽 미리보기에 바로 반영됩니다.
+- **글꼴:** 기본 글꼴은 `NanumSquare ExtraBold`(상품명)와 `NanumSquare Regular`(바코드 번호)입니다. 컴퓨터에 없으면 앱에 들어 있는 나눔고딕으로 대신 출력합니다.
+- **설정 파일 위치:** 설정은 자동으로 저장됩니다.
+  - Windows: `%APPDATA%\BarcodePrinter\settings.json`
+  - macOS: `~/Library/Application Support/BarcodePrinter/settings.json`
+
+## 개발
+
+Python 3.10 이상이 필요합니다.
+
+```bash
+python -m venv .venv
+source .venv/bin/activate          # Windows: .venv\Scripts\activate
+pip install -r requirements.txt
+python app.py
+```
+
+`python app.py --selftest`는 창을 띄우지 않고 글꼴·libusb·pdfium이 제대로 동작하는지 점검합니다. 결과는 `selftest.log`에 남습니다.
+
+### 실행 파일 빌드
+
+```bash
+pip install pyinstaller
+pyinstaller BarcodePrinter.spec --noconfirm
+# Windows: dist/BarcodePrinter.exe   macOS: dist/BarcodePrinter.app
+```
+
+GitHub Actions(`.github/workflows/build.yml`)가 push할 때마다 Windows, macOS(Apple Silicon), macOS(Intel)용으로 빌드하고, 빌드한 실행 파일로 `--selftest`를 돌립니다.
+
+`v`로 시작하는 태그를 push하면 Releases에 자동으로 올라갑니다.
+
+```bash
+git tag v0.1.0
+git push origin v0.1.0
+```
+
+### 구조
+
+```
+app.py                       실행 진입점 (--selftest 지원)
+barcode_printer/
+  barcode.py                 Code128 인코딩, 라벨 배치, PNG/PDF/SVG 렌더링, 파일 저장
+  decode.py                  라벨 이미지에서 Code128 바코드 읽기
+  pdf.py                     PDF 페이지 렌더링, 상품명·바코드 읽기 (pypdfium2)
+  source.py                  구글 시트 / 엑셀 / CSV 읽기
+  printer.py                 TSPL 명령 생성, USB·시스템 프린터 전송, 연결 상태 확인
+  fonts.py                   설치된 글꼴 찾기, 없으면 내장 글꼴 사용
+  config.py                  설정 저장/불러오기
+  ui/
+    main_window.py           화면 전환, 끌어다 놓기, 프린터 상태 확인
+    home.py                  첫 화면
+    label_page.py            라벨 출력 화면
+    settings_page.py         설정 화면
+    dialogs.py               데이터 불러오기 / 파일로 저장 / 출력 확인 / 테스트 확인
+    widgets.py, style.py     공통 위젯, 색·글꼴·스타일
+assets/                      아이콘, 내장 글꼴 (나눔고딕)
+docs/                        README 화면 캡처
+BarcodePrinter.spec          PyInstaller 빌드 설정
+```
+
+## 라이선스
+
+내장 글꼴 나눔고딕은 [SIL Open Font License 1.1](assets/fonts/OFL.txt)을 따릅니다.

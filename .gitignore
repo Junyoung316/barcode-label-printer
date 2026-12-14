@@ -1,0 +1,21 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# PyInstaller
+build/
+dist/
+selftest.log
+
+# OS
+.DS_Store
+Thumbs.db
+
+# 상품 데이터와 라벨 파일은 올리지 않음
+*.xlsx
+*.xlsm
+*.csv
+*.pdf
+barcodes/

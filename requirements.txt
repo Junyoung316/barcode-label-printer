@@ -1,0 +1,8 @@
+PySide6-Essentials>=6.7
+Pillow>=10.0
+openpyxl>=3.1
+pyusb>=1.2
+libusb-package>=1.0.26
+pypdfium2>=4.0
+certifi
+pywin32>=306; sys_platform == "win32"
