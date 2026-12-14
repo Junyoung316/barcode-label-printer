@@ -137,4 +137,13 @@ BarcodePrinter.spec          PyInstaller 빌드 설정
 
 ## 라이선스
 
-내장 글꼴 나눔고딕은 [SIL Open Font License 1.1](assets/fonts/OFL.txt)을 따릅니다.
+[MIT + Commons Clause](LICENSE)
+
+- 누구나 자유롭게 쓰고, 고치고, 다시 배포할 수 있습니다. 회사나 가게의 업무용으로 써도 됩니다.
+- **이 프로그램을 판매하는 것은 금지합니다.** 이 프로그램이나, 이 프로그램이 핵심인 유료 서비스(설치·호스팅·지원 대행 포함)로 돈을 받을 수 없습니다.
+- 배포할 때는 LICENSE 파일의 저작권 및 Commons Clause 문구를 함께 포함해야 합니다.
+
+함께 들어 있는 구성 요소는 각자의 라이선스를 따릅니다.
+- PySide6(Qt): LGPL-3.0
+- 내장 글꼴 나눔고딕: [SIL Open Font License 1.1](assets/fonts/OFL.txt)
+- 그 밖의 라이브러리 목록: [LICENSE](LICENSE) 아래쪽
