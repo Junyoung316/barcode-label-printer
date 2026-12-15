@@ -16,7 +16,7 @@ from .common import Task, pil_to_pixmap, printed_look
 from .widgets import ComboBox, HeaderBar, LabelView, QtyEdit, Segmented, Switch, card, label
 
 FONT_ROLE = Qt.UserRole + 1
-LABEL_SHAPE = ("label_w_mm", "label_h_mm", "title_font_mm", "number_font_mm", "margin_mm",
+LABEL_SHAPE = ("label_w_mm", "label_h_mm", "title_font_mm", "subtitle_font_mm", "number_font_mm", "margin_mm",
                "barcode_gap_mm", "barcode_width_mm", "line_spacing", "title_max_lines")
 
 
@@ -196,6 +196,8 @@ class SettingsPage(QWidget):
         c, lay = self._card("글자")
         lay.addLayout(self._row("상품명 글꼴", *self._font("title_font")))
         lay.addLayout(self._row("상품명 크기 (최대)", self._num("title_font_mm", 1, 20), unit="mm"))
+        lay.addLayout(self._row("부제목 글꼴 ( / 뒤)", *self._font("subtitle_font")))
+        lay.addLayout(self._row("부제목 크기 (최대)", self._num("subtitle_font_mm", 1, 20), unit="mm"))
         lay.addLayout(self._row("번호 글꼴", *self._font("number_font")))
         lay.addLayout(self._row("번호 크기", self._num("number_font_mm", 1, 20), unit="mm"))
         lay.addLayout(self._row("상품명 최대 줄 수", self._int("title_max_lines", 1, 5), unit="줄"))
@@ -493,7 +495,7 @@ class SettingsPage(QWidget):
 
     def load_font_list(self):
         def done(entries):
-            for key in ("title_font", "number_font"):
+            for key in ("title_font", "subtitle_font", "number_font"):
                 combo = self.w[key]
                 current = combo.currentText()
                 combo.blockSignals(True)
@@ -517,6 +519,7 @@ class SettingsPage(QWidget):
         for name in LABEL_SHAPE:
             self.w[name].setValue(getattr(d, name))
         self.w["title_font"].setCurrentText(d.title_font)
+        self.w["subtitle_font"].setCurrentText(d.subtitle_font)
         self.w["number_font"].setCurrentText(d.number_font)
         self.w["dpi"].set_index(0)
         self._set("dpi", d.dpi)
@@ -525,7 +528,7 @@ class SettingsPage(QWidget):
         s = self.s
         W, H = s.label_size_dots
         self.info["라벨"].setText(f"{W} × {H} dot")
-        missing = fonts.missing_fonts(s.title_font, s.number_font)
+        missing = fonts.missing_fonts(s.title_font, s.subtitle_font, s.number_font)
         self.info["글꼴"].setText("내장 나눔고딕 (설정한 글꼴 없음)" if missing else "설치된 글꼴 사용")
         name, code = self.sample()
         try:

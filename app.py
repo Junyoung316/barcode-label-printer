@@ -14,7 +14,7 @@ def selftest():
     from barcode_printer import barcode, pdf, printer
     from barcode_printer.config import Settings
 
-    s = Settings(title_font="없는글꼴 Bold", number_font="없는글꼴 Regular")  # 내장 글꼴 강제 사용
+    s = Settings(title_font="없는글꼴 Bold", subtitle_font="없는글꼴 Bold", number_font="없는글꼴 Regular")  # 내장 글꼴 강제 사용
     img = barcode.make_label("테스트 상품 / 옵션", "S0038159167729", s)
     assert img.size == s.label_size_dots, img.size
     printer.image_to_cmd(img, s, 1)

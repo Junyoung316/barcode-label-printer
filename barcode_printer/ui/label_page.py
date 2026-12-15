@@ -692,7 +692,7 @@ class LabelPage(QWidget):
         else:
             title = describe_source(s.source)[0]
             self.info["출처"].setText(title + (" (기본 시트)" if s.source == s.default_sheet else ""))
-        missing = fonts.missing_fonts(s.title_font, s.number_font)
+        missing = fonts.missing_fonts(s.title_font, s.subtitle_font, s.number_font)
         self.info["출력 방식"].setText("라벨을 새로 그려서 출력" + (" (글꼴 없음 → 내장 나눔고딕)" if missing else ""))
         if not code:
             self.preview.set_message("바코드를 입력하세요.")

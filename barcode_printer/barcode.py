@@ -93,24 +93,34 @@ def _wrap_words(draw, text, font, max_w, max_lines):
     return lines if len(lines) <= max_lines else None
 
 
+def _fit_line(draw, text, font_name, start_mm, max_w, s):
+    # 한 줄이 폭에 들어갈 때까지 글자 크기를 줄임
+    font = None
+    for size in range(max(s.mm(start_mm), 6), 5, -1):
+        font = load_font(font_name, size)
+        if draw.textlength(text, font=font) <= max_w:
+            break
+    return font
+
+
 def _fit_title(draw, text, max_w, s):
-    # "/" 가 있으면: 첫 줄 "/" 앞, 둘째 줄 "/" 뒤. 두 줄 모두 들어갈 때까지 글자 크기를 줄임
-    # "/" 가 없으면: 한 줄 우선 → 단어 단위 줄바꿈 → 그래도 안 되면 글자 크기를 줄여가며 맞춤
+    """[(줄, 글꼴), ...]
+    "/" 가 있으면: 첫 줄 "/" 앞(상품명 글꼴), 둘째 줄 "/" 뒤(부제목 글꼴). 각 줄이 들어갈 때까지 따로 글자 크기를 줄임
+    "/" 가 없으면: 한 줄 우선 → 단어 단위 줄바꿈 → 그래도 안 되면 글자 크기를 줄여가며 맞춤"""
     name, sep, option = (t.strip() for t in text.partition("/"))
+    if sep and name and option and s.title_max_lines >= 2:
+        return [(name, _fit_line(draw, name, s.title_font, s.title_font_mm, max_w, s)),
+                (option, _fit_line(draw, option, s.subtitle_font, s.subtitle_font_mm, max_w, s))]
     start, smallest = max(s.mm(s.title_font_mm), 6), 6
     font = None
     for size in range(start, smallest - 1, -1):
         font = load_font(s.title_font, size)
-        if sep and name and option and s.title_max_lines >= 2:
-            if max(draw.textlength(t, font=font) for t in (name, option)) <= max_w:
-                return font, [name, option]
-            continue
         if draw.textlength(text, font=font) <= max_w:
-            return font, [text]
+            return [(text, font)]
         lines = _wrap_words(draw, text, font, max_w, s.title_max_lines)
         if lines:
-            return font, lines
-    return font, [text]
+            return [(line, font) for line in lines]
+    return [(text, font)]
 
 
 def layout_label(title, code, s):
@@ -121,12 +131,11 @@ def layout_label(title, code, s):
     content_w = W - margin * 2
     draw = ImageDraw.Draw(Image.new("L", (1, 1)))
 
-    title_lines, title_bottom, font = [], margin, None
+    title_lines, title_bottom = [], margin   # [(줄, y, 글꼴), ...]
     if title.strip():
-        font, lines = _fit_title(draw, title.strip(), content_w, s)
-        line_h = round(font.size * s.line_spacing)
-        title_lines = [(line, margin + i * line_h) for i, line in enumerate(lines)]
-        title_bottom = margin + len(lines) * line_h
+        for line, font in _fit_title(draw, title.strip(), content_w, s):
+            title_lines.append((line, title_bottom, font))
+            title_bottom += round(font.size * s.line_spacing)
 
     num_font = load_font(s.number_font, s.mm(s.number_font_mm))
     num_y = H - margin
@@ -155,7 +164,7 @@ def layout_label(title, code, s):
 
     return {
         "size": (W, H), "code": code, "module_w": module_w,
-        "title_font": font, "title_lines": title_lines,
+        "title_lines": title_lines,
         "num_font": num_font, "num_y": num_y,
         "bars": bars, "bar_top": bar_top, "bar_bottom": bar_bottom,
     }
@@ -166,8 +175,8 @@ def render_label(layout):
     W, H = layout["size"]
     img = Image.new("L", (W, H), 255)
     draw = ImageDraw.Draw(img)
-    for line, y in layout["title_lines"]:
-        draw.text((W / 2, y), line, font=layout["title_font"], fill=0, anchor="mt")
+    for line, y, font in layout["title_lines"]:
+        draw.text((W / 2, y), line, font=font, fill=0, anchor="mt")
     draw.text((W / 2, layout["num_y"]), layout["code"], font=layout["num_font"], fill=0, anchor="md")
     for x, w in layout["bars"]:
         draw.rectangle([x, layout["bar_top"], x + w - 1, layout["bar_bottom"] - 1], fill=0)
@@ -197,11 +206,9 @@ def make_svg(layout, s):
     bar_h = layout["bar_bottom"] - layout["bar_top"]
     title_group = ""
     if layout["title_lines"]:
-        tf = layout["title_font"]
-        ascent = tf.getmetrics()[0]
-        lines = "\n".join(f'    <text x="{W / 2}" y="{y + ascent}">{escape(line)}</text>'
-                          for line, y in layout["title_lines"])
-        title_group = f'  <g id="title" fill="#000" {_svg_text_attrs(tf)}>\n{lines}\n  </g>\n'
+        lines = "\n".join(f'    <text x="{W / 2}" y="{y + f.getmetrics()[0]}" {_svg_text_attrs(f)}>{escape(line)}</text>'
+                          for line, y, f in layout["title_lines"])
+        title_group = f'  <g id="title" fill="#000">\n{lines}\n  </g>\n'
     bars = "\n".join(f'    <rect x="{x}" y="{layout["bar_top"]}" width="{w}" height="{bar_h}"/>'
                      for x, w in layout["bars"])
     return f"""<?xml version="1.0" encoding="UTF-8"?>

@@ -50,6 +50,8 @@ class Settings:
     number_font: str = "NanumSquare Regular"
     title_font_mm: float = 3.0          # 상품명 글자 크기 (최대값, 넘치면 자동 축소)
     number_font_mm: float = 2.6
+    subtitle_font: str = "NanumSquare ExtraBold"  # "/" 뒤 둘째 줄(옵션) 글꼴
+    subtitle_font_mm: float = 3.0       # "/" 뒤 둘째 줄 글자 크기 (최대값, 넘치면 자동 축소)
     margin_mm: float = 3.0
     barcode_gap_mm: float = 1.2         # 바코드와 위아래 글자 사이
     barcode_width_mm: float = 65.0      # 0 이면 여백 안에서 최대
@@ -121,6 +123,11 @@ def load_settings():
     for k, v in data.items():
         if k in known:
             setattr(s, k, v)
+    # 예전 설정: 부제목 글꼴·크기는 상품명 것을 그대로 이어받음 (지금 라벨 모양 유지)
+    if "subtitle_font" not in data:
+        s.subtitle_font = s.title_font
+    if "subtitle_font_mm" not in data:
+        s.subtitle_font_mm = s.title_font_mm
     # 예전 설정: 불러온 구글 시트를 기본 시트로 이어받음
     if "default_sheet" not in data and s.source.startswith("http"):
         s.default_sheet = s.source
