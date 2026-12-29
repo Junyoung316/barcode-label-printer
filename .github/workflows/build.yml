@@ -1,6 +1,7 @@
 # Windows 설치 파일(setup.exe) / macOS .app 자동 빌드
 #  - main 에 push 하거나 PR: 빌드 후 Actions 실행 결과의 Artifacts 에서 내려받기
 #  - v* 태그 push (예: git tag v0.1.0 && git push origin v0.1.0): GitHub Releases 에 자동 업로드
+#    태그에 '-' 가 있으면 (예: v0.2.1-rc1) 시험판(pre-release)으로 올림: Latest 가 되지 않아 README 다운로드 버튼은 그대로
 name: Build
 
 on:
@@ -94,3 +95,4 @@ jobs:
         uses: softprops/action-gh-release@v3
         with:
           files: ${{ matrix.asset }}
+          prerelease: ${{ contains(github.ref_name, '-') }}
