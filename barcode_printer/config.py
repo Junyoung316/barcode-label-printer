@@ -14,7 +14,7 @@ from . import APP_NAME
 
 
 def resource_path(*parts):
-    # PyInstaller 로 묶었을 때는 임시 압축해제 폴더(sys._MEIPASS), 아니면 프로젝트 루트 기준
+    # PyInstaller 로 묶었을 때는 번들 내부 폴더(sys._MEIPASS), 아니면 프로젝트 루트 기준
     base = getattr(sys, "_MEIPASS", os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
     return os.path.join(base, *parts)
 

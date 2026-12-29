@@ -1,5 +1,5 @@
 # PyInstaller 빌드 설정
-#   Windows: dist/BarcodePrinter.exe (파일 하나)
+#   Windows: dist/BarcodePrinter/ 폴더 (BarcodePrinter.exe + _internal) → installer/BarcodePrinter.iss 로 설치 파일 생성
 #   macOS:   dist/BarcodePrinter.app
 # 실행: pyinstaller BarcodePrinter.spec --noconfirm
 
@@ -37,34 +37,25 @@ a = Analysis(
 pyz = PYZ(a.pure)
 icon = "assets/icon.ico" if IS_WIN else "assets/icon.icns"
 
-if IS_WIN:
-    exe = EXE(
-        pyz, a.scripts, a.binaries, a.datas, [],
-        name=APP,
-        console=False,
+exe = EXE(
+    pyz, a.scripts, [],
+    exclude_binaries=True,
+    name=APP,
+    console=False,
+    icon=icon,
+    upx=False,
+)
+coll = COLLECT(exe, a.binaries, a.datas, name=APP, upx=False)
+if IS_MAC:
+    from barcode_printer import __version__
+    app = BUNDLE(
+        coll,
+        name=f"{APP}.app",
         icon=icon,
-        upx=False,
+        bundle_identifier="io.github.barcodeprinter",
+        info_plist={
+            "CFBundleDisplayName": "바코드 라벨 프린터",
+            "CFBundleShortVersionString": __version__,
+            "NSHighResolutionCapable": True,
+        },
     )
-else:
-    exe = EXE(
-        pyz, a.scripts, [],
-        exclude_binaries=True,
-        name=APP,
-        console=False,
-        icon=icon,
-        upx=False,
-    )
-    coll = COLLECT(exe, a.binaries, a.datas, name=APP, upx=False)
-    if IS_MAC:
-        from barcode_printer import __version__
-        app = BUNDLE(
-            coll,
-            name=f"{APP}.app",
-            icon=icon,
-            bundle_identifier="io.github.barcodeprinter",
-            info_plist={
-                "CFBundleDisplayName": "바코드 라벨 프린터",
-                "CFBundleShortVersionString": __version__,
-                "NSHighResolutionCapable": True,
-            },
-        )

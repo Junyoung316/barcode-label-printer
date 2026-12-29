@@ -25,7 +25,7 @@ Windows와 macOS를 지원합니다.
 운영체제에 맞는 버튼을 누르면 최신 버전이 바로 내려받아집니다.
 
 <p>
-  <a href="https://github.com/Junyoung316/barcode-label-printer/releases/latest/download/BarcodePrinter-windows.zip"><img src="https://img.shields.io/badge/Windows_10%2F11-%EB%8B%A4%EC%9A%B4%EB%A1%9C%EB%93%9C-1F4FD1?style=for-the-badge" alt="Windows 10/11 다운로드" height="36"></a>
+  <a href="https://github.com/Junyoung316/barcode-label-printer/releases/latest/download/BarcodePrinter-windows-setup.exe"><img src="https://img.shields.io/badge/Windows_10%2F11-%EB%8B%A4%EC%9A%B4%EB%A1%9C%EB%93%9C-1F4FD1?style=for-the-badge" alt="Windows 10/11 다운로드" height="36"></a>
   <a href="https://github.com/Junyoung316/barcode-label-printer/releases/latest/download/BarcodePrinter-macos-arm64.zip"><img src="https://img.shields.io/badge/Mac_Apple_Silicon-%EB%8B%A4%EC%9A%B4%EB%A1%9C%EB%93%9C-1F4FD1?style=for-the-badge&logo=apple" alt="Mac (Apple Silicon) 다운로드" height="36"></a>
   <a href="https://github.com/Junyoung316/barcode-label-printer/releases/latest/download/BarcodePrinter-macos-x86_64.zip"><img src="https://img.shields.io/badge/Mac_Intel-%EB%8B%A4%EC%9A%B4%EB%A1%9C%EB%93%9C-1F4FD1?style=for-the-badge&logo=apple" alt="Mac (Intel) 다운로드" height="36"></a>
 </p>
@@ -34,10 +34,8 @@ Windows와 macOS를 지원합니다.
 
 지난 버전과 변경 내역은 [Releases](https://github.com/Junyoung316/barcode-label-printer/releases)에서 볼 수 있습니다.
 
-1. 받은 zip 파일의 압축을 풉니다.
-2. 실행합니다.
-   - **Windows:** `BarcodePrinter.exe`를 실행합니다.
-   - **Mac:** `BarcodePrinter.app`을 **응용 프로그램** 폴더로 옮긴 뒤 실행합니다.
+- **Windows:** 받은 `BarcodePrinter-windows-setup.exe`를 실행해 설치합니다. 관리자 권한 없이 현재 사용자 계정에 설치되고, 시작 메뉴에 **바코드 라벨 프린터**가 생깁니다. 새 버전도 같은 방법으로 설치하면 기존 설치를 덮어쓰고 설정은 그대로 남습니다. 지우려면 **설정 › 앱 › 설치된 앱**에서 제거하세요.
+- **Mac:** 받은 zip 파일의 압축을 풀고, `BarcodePrinter.app`을 **응용 프로그램** 폴더로 옮긴 뒤 실행합니다.
 
 > 어떤 Mac인지 모르겠다면 **🍎 메뉴 › 이 Mac에 관하여**를 여세요. **칩**이 "Apple M…"이면 Apple Silicon이고, **프로세서**가 "Intel"이면 Intel입니다.
 
@@ -51,7 +49,7 @@ Windows와 macOS를 지원합니다.
 >
 > macOS 14 이하에서는 앱을 **우클릭 → 열기**로도 실행할 수 있습니다.
 >
-> **Windows:** "Windows의 PC 보호" 창이 뜨면 **추가 정보 → 실행**을 누르세요. 백신 프로그램이 처음 보는 실행 파일이라 검사하거나 막을 수 있는데, 그럴 때는 예외로 허용하세요.
+> **Windows:** 설치 파일을 실행할 때 "Windows의 PC 보호" 창이 뜨면 **추가 정보 → 실행**을 누르세요. 백신 프로그램이 처음 보는 실행 파일이라 검사하거나 막을 수 있는데, 그럴 때는 예외로 허용하세요.
 
 ## 사용 방법
 
@@ -120,10 +118,17 @@ python app.py
 ```bash
 pip install pyinstaller
 pyinstaller BarcodePrinter.spec --noconfirm
-# Windows: dist/BarcodePrinter.exe   macOS: dist/BarcodePrinter.app
+# Windows: dist/BarcodePrinter/BarcodePrinter.exe   macOS: dist/BarcodePrinter.app
 ```
 
-GitHub Actions(`.github/workflows/build.yml`)가 push할 때마다 Windows, macOS(Apple Silicon), macOS(Intel)용으로 빌드하고, 빌드한 실행 파일로 `--selftest`를 돌립니다.
+Windows 설치 파일은 [Inno Setup 6](https://jrsoftware.org/isinfo.php)으로 만듭니다.
+
+```bat
+iscc /DAppVersion=0.2.1 installer\BarcodePrinter.iss
+:: dist\BarcodePrinter-windows-setup.exe
+```
+
+GitHub Actions(`.github/workflows/build.yml`)가 push할 때마다 Windows, macOS(Apple Silicon), macOS(Intel)용으로 빌드하고, 빌드한 실행 파일로 `--selftest`를 돌립니다. Windows는 설치 파일까지 만든 뒤 실제로 설치해서 설치된 앱으로도 `--selftest`를 돌립니다.
 
 `v`로 시작하는 태그를 push하면 Releases에 자동으로 올라갑니다. 새 버전을 낼 때는 `barcode_printer/__init__.py`의 `__version__`을 먼저 올리고 커밋하세요.
 
@@ -131,6 +136,8 @@ GitHub Actions(`.github/workflows/build.yml`)가 push할 때마다 Windows, macO
 git tag v0.2.1
 git push origin v0.2.1
 ```
+
+정식으로 내기 전에 시험해 볼 파일이 필요하면 태그에 `-`를 붙이세요(예: `v0.2.1-rc1`). Releases에 **시험판(Pre-release)**으로 올라가서 로그인 없이 받을 수 있고, **Latest**가 되지 않아 README의 다운로드 버튼은 바뀌지 않습니다.
 
 ### 구조
 
@@ -155,6 +162,7 @@ barcode_printer/
 assets/                      아이콘, 내장 글꼴 (나눔고딕)
 docs/                        README 화면 캡처
 BarcodePrinter.spec          PyInstaller 빌드 설정
+installer/BarcodePrinter.iss Windows 설치 파일 설정 (Inno Setup)
 ```
 
 ## 면책 안내
